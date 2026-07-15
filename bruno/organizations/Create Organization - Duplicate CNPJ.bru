@@ -1,0 +1,41 @@
+meta {
+  name: Create Organization - Duplicate CNPJ
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{baseUrl}}/api/v1/organizations
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "name": "Outra Empresa Ltda",
+    "cnpj": "12345678000199",
+    "email": "contato@outraempresa.com",
+    "phone": "11988888888",
+    "address": {
+      "street": "Rua Exemplo",
+      "number": "123",
+      "complement": "Sala 4",
+      "neighborhood": "Centro",
+      "city": "São Paulo",
+      "state": "SP",
+      "zipCode": "01310100"
+    },
+    "logoUrl": "https://example.com/logo.png",
+    "brandColor": "#1A2B3C"
+  }
+}
+
+tests {
+  test("should return 409 Conflict", function() {
+    expect(res.getStatus()).to.equal(409);
+  });
+}

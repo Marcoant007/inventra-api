@@ -1,0 +1,35 @@
+meta {
+  name: Create Organization
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{baseUrl}}/api/v1/organizations
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "name": "Acme Ltda",
+    "cnpj": "12345678000199",
+    "email": "contato@acme.com",
+    "phone": "11999999999",
+    "address": {
+      "street": "Rua Exemplo",
+      "number": "123",
+      "complement": "Sala 4",
+      "neighborhood": "Centro",
+      "city": "São Paulo",
+      "state": "SP",
+      "zipCode": "01310100"
+    },
+    "logoUrl": "https://example.com/logo.png",
+    "brandColor": "#1A2B3C"
+  }
+}
